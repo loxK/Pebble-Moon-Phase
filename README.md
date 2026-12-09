@@ -10,7 +10,7 @@
 [![Build](https://github.com/loxK/Pebble-Moon-Phase/actions/workflows/build.yml/badge.svg)](https://github.com/loxK/Pebble-Moon-Phase/actions/workflows/build.yml)
 [![License: AGPL-3.0-or-later](https://img.shields.io/badge/license-AGPL--3.0--or--later-blue)](LICENSE)
 
-<img src="assets/screenshots/emery_main.png" width="200" alt="Moon Phase main screen">
+<img src="assets/screenshots/emery_anim.gif" width="200" alt="Moon Phase: the Moon sweeps in at launch, then the next phase card slides up">
 
 </div>
 

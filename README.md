@@ -14,7 +14,7 @@
 
 </div>
 
-Moon Phase draws the Moon the way you'd actually see it: the real illuminated shape, oriented for your hemisphere. Then it tells you what's next and when. Everything on screen is computed on the watch; the phone only tells it the hemisphere and fills your timeline.
+Moon Phase draws the real illuminated shape, oriented for your hemisphere, then tells you what's next and when. Everything on screen is computed on the watch.
 
 ## Get it
 
@@ -24,17 +24,16 @@ Moon Phase draws the Moon the way you'd actually see it: the real illuminated sh
 
 ## Features
 
-- 🌒 **The real Moon**: the current phase drawn as a crisp disc, lit exactly like the sky above you.
-- ⏳ **Next phase, at a glance**: *“In 4 days”* and the date, front and center.
-- 📜 **What's coming**: press **DOWN** (or swipe up on a touch screen) to slide through the upcoming new, first‑quarter, full and last‑quarter phases, one card each, with their date and time.
-- 🧭 **Hemisphere aware**: the crescent flips for the Southern hemisphere, set automatically from your location.
-- 🌍 **Speaks your language**: English, French, German, Spanish, Italian, Portuguese and Chinese, with local date formats.
-- 📏 **How far away**: a gauge across the top fills as the Moon comes closer, an arrow tells whether it is approaching, and a full moon within 360,000 km (the tick on the gauge) is called out as a **supermoon**.
-- 🔭 **The Moon right now**: press **SELECT** for a second deck of cards: its distance and where it is heading, the next perigee and apogee, whether it climbs higher or lower in your sky each day, the next node passage and the next lunar eclipse.
-- 🌘 **Lunar eclipses**: a full moon in the Earth's shadow is named as a total or partial eclipse, at the time of its greatest phase, with how much of the Moon is covered.
-- 🗓️ **In your Timeline**: upcoming phases, lunar eclipses, perigees, apogees and node passages show up as pins, each with the distance and what comes next.
-- 🧩 **A plugin for other apps**: watchfaces and apps can read the Moon from Moon Phase instead of computing it (see below).
-- 🎯 **Accurate & offline**: a proper astronomical model, good to the second.
+- 🌒 **The real Moon**: tonight's phase, lit exactly like the sky above you.
+- 📜 **What's coming**: slide through the next phases, each with its date and time.
+- 📏 **How far away**: a distance gauge, with supermoons called out.
+- 🔭 **The Moon right now**: press **SELECT** for its distance, the next perigee and apogee, its path in your sky and the next lunar eclipse.
+- 🌘 **Lunar eclipses**: total and partial eclipses named, timed, with how much of the Moon is covered.
+- 🗓️ **In your Timeline**: phases, eclipses, perigees, apogees and node passages as pins.
+- 🌍 **Seven languages, both hemispheres**, accurate to the second, works offline.
+- 🧩 **A plugin** lets other watchfaces and apps read the Moon (Pebble mobile app 2.0), [described below](#plugin-for-watchfaces-and-apps).
+
+The cards on **SELECT** are not available on the original Pebble and Pebble Steel, which lack the memory for them.
 
 ## Screenshots
 

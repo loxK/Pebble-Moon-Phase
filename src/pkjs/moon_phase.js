@@ -8,9 +8,10 @@
  *
  * Computes the dates of the upcoming principal Moon phases using Meeus'
  * algorithm (Astronomical Algorithms, ch. 49) with the principal periodic
- * correction terms, and the Earth-Moon distance (ch. 47). Kept in sync with the
- * C implementation that drives the watch UI; this copy is only used to push
- * timeline pins from the phone, and alone looks for perigees and apogees.
+ * correction terms, the Moon's position and distance (ch. 47), its passages
+ * through the nodes (ch. 51) and the eclipses (ch. 54). Kept in sync with the
+ * C implementation that drives the watch UI; this copy serves the timeline
+ * pins and the plugin on the phone.
  */
 
 var JD_UNIX_EPOCH = 2440587.5;

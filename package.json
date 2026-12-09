@@ -24,8 +24,8 @@
       "watchface": false
     },
     "usesPermissions": [
-      "Location",
-      "Timeline"
+      { "name": "Location", "reason": "To draw the Moon as you see it from your hemisphere", "required": false },
+      { "name": "Timeline", "reason": "To add the Moon's phases, eclipses, perigees and apogees to your timeline", "required": false }
     ],
     "plugin": {
       "description": "The Moon now (waxing or waning, distance, ascending or descending, next phase) and its events over the next 30 days: phases, perigees and apogees, node passages, highest and lowest passes, and the next lunar eclipse.",

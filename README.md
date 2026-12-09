@@ -30,7 +30,10 @@ Moon Phase draws the Moon the way you'd actually see it: the real illuminated sh
 - 🧭 **Hemisphere aware**: the crescent flips for the Southern hemisphere, set automatically from your location.
 - 🌍 **Speaks your language**: English, French, German, Spanish, Italian, Portuguese and Chinese, with local date formats.
 - 📏 **How far away**: a gauge across the top fills as the Moon comes closer, an arrow tells whether it is approaching, and a full moon within 360,000 km (the tick on the gauge) is called out as a **supermoon**.
-- 🗓️ **In your Timeline**: upcoming phases, perigees and apogees show up as pins; perigees, apogees and supermoons give their distance.
+- 🔭 **The Moon right now**: press **SELECT** for a second deck of cards: its distance and where it is heading, the next perigee and apogee, whether it climbs higher or lower in your sky each day, the next node passage and the next lunar eclipse.
+- 🌘 **Lunar eclipses**: a full moon in the Earth's shadow is named as a total or partial eclipse, at the time of its greatest phase, with how much of the Moon is covered.
+- 🗓️ **In your Timeline**: upcoming phases, lunar eclipses, perigees, apogees and node passages show up as pins, each with the distance and what comes next.
+- 🧩 **A plugin for other apps**: watchfaces and apps can read the Moon from Moon Phase instead of computing it (see below).
 - 🎯 **Accurate & offline**: a proper astronomical model, good to the second.
 
 ## Screenshots

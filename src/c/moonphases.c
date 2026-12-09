@@ -608,7 +608,8 @@ static void prv_select_long_click(ClickRecognizerRef recognizer, void *context) 
 // ----------------------------------------------------------------------------
 
 // The phone writes times into the timeline pins and cannot read the watch's
-// clock style, so the watch tells it whenever the phone gets in touch.
+// clock style, so the watch tells it whenever the phone gets in touch: with
+// the hemisphere, or with this key alone while it does not know it.
 static void prv_send_clock_style(void) {
   DictionaryIterator *out;
   if (app_message_outbox_begin(&out) != APP_MSG_OK) return;
@@ -622,8 +623,8 @@ static void prv_inbox_received(DictionaryIterator *iter, void *context) {
     s_southern = hemi->value->int32 ? 1 : 0;
     persist_write_int(PERSIST_KEY_HEMISPHERE, s_southern);
     if (s_main_layer) layer_mark_dirty(s_main_layer);
-    prv_send_clock_style();
   }
+  if (hemi || dict_find(iter, MESSAGE_KEY_Clock24h)) prv_send_clock_style();
 }
 
 // ----------------------------------------------------------------------------
@@ -642,8 +643,8 @@ static void prv_tick(struct tm *tick_time, TimeUnits units_changed) {
 #if MOON_HAS_DETAILS
   // An eclipse coming into the cards may need the smaller font for its name.
   if (s_name_cw) prv_pick_name_font(s_name_cw);
-#endif
   detail_refresh(prv_now());
+#endif
   s_card = 0;
   for (int i = 0; i < EVENT_COUNT; i++) {
     if (s_events[i].time == shown) {

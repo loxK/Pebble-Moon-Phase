@@ -71,6 +71,22 @@ function sendHemisphere(southern) {
 }
 
 /**
+ * Ask the watch for its clock style. It gives it in answer to the hemisphere;
+ * this stands in for that message while the hemisphere is unknown.
+ */
+function askClockStyle() {
+  Pebble.sendAppMessage({ Clock24h: 0 },
+    function () { log('clock style asked'); },
+    function () { log('clock style request failed'); });
+}
+
+/** Send the hemisphere stored as `cached`, or ask for the clock style alone. */
+function sendCached(cached) {
+  if (cached !== null) sendHemisphere(cached === '1');
+  else askClockStyle();
+}
+
+/**
  * Tell the watch which hemisphere it's in. Uses the cached value (no GPS) when
  * it is still fresh; only powers up geolocation on first run or after HEMI_TTL.
  */
@@ -83,7 +99,7 @@ function updateHemisphere() {
     return;
   }
   if (!navigator.geolocation) {
-    if (cached !== null) sendHemisphere(cached === '1');
+    sendCached(cached);
     return;
   }
   navigator.geolocation.getCurrentPosition(
@@ -92,13 +108,14 @@ function updateHemisphere() {
       Store.lsSet('hemi', southern ? '1' : '0');
       Store.lsSet('hemiTime', '' + Date.now());
       sendHemisphere(southern);
-      // The pins went out with the hemisphere known before this fix; the
-      // quarters swap their icons if it changed.
-      pushMoonPins();
+      // The pins went out with the hemisphere known before this fix, the
+      // northern one if none: the quarters swap their icons and higher turns
+      // to lower when it changed.
+      if (southern !== (cached === '1')) pushMoonPins();
     },
     function (err) {
       log('geolocation error: ' + err.message);
-      if (cached !== null) sendHemisphere(cached === '1');  // fall back
+      sendCached(cached);  // fall back
     },
     { timeout: 15000, maximumAge: HEMI_TTL });
 }
@@ -355,11 +372,10 @@ Pebble.addEventListener('ready', function () {
 });
 
 // The watch answers the hemisphere with its clock style; the pins go out again
-// when it changed, since their times are written by it.
+// when the style their times were written in changed.
 Pebble.addEventListener('appmessage', function (e) {
   if (e.payload.Clock24h === undefined) return;
-  var value = e.payload.Clock24h ? '1' : '0';
-  if (Store.lsGet('clock24h') === value) return;
-  Store.lsSet('clock24h', value);
-  pushMoonPins();
+  var written = Text.clock24h();
+  Store.lsSet('clock24h', e.payload.Clock24h ? '1' : '0');
+  if (Text.clock24h() !== written) pushMoonPins();
 });

@@ -57,6 +57,16 @@ Moon Phase draws the Moon the way you'd actually see it: the real illuminated sh
 
 <sub>Slide through the phases, each with its date and time; the gauge tracks the distance.</sub>
 
+<br><br>
+
+<img src="assets/screenshots/emery_detail.png" width="180" alt="The Moon now: its distance and where it is heading">
+&nbsp;&nbsp;
+<img src="assets/screenshots/basalt_eclipse.png" width="180" alt="The next lunar eclipse, with its date and how much of the Moon is covered">
+&nbsp;&nbsp;
+<img src="assets/screenshots/gabbro_eclipse.png" width="180" alt="The next lunar eclipse on a round display">
+
+<sub>Press SELECT for the Moon right now: its distance, its coming perigee and apogee, the next eclipse.</sub>
+
 </div>
 
 ## Plugin for watchfaces and apps

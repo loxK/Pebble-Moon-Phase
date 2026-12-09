@@ -111,6 +111,7 @@ typedef struct {
   const char *node[2];           // ascending, descending
   const char *distance[5];       // very close .. very far
   const char *words[I18N_WORD_COUNT];
+  const char *in_months;         // printf format with a single %d, always 2 or more
   const char *thousands;         // between groups of three digits
   const char *percent_space;     // between a number and its percent sign
 } DetailStrings;
@@ -125,6 +126,7 @@ static const DetailStrings DETAILS[LANG_COUNT] = {
               "Next perigee", "Next apogee", "Toward perigee", "Toward apogee",
               "Ascending", "Descending",
               "Highest", "Lowest"},
+    .in_months = "In %d months",
     .thousands = ",", .percent_space = "",
   },
   [LANG_FR] = {
@@ -136,6 +138,7 @@ static const DetailStrings DETAILS[LANG_COUNT] = {
               "Prochain périgée", "Prochain apogée", "Vers le périgée", "Vers l’apogée",
               "Montante", "Descendante",
               "Au plus haut", "Au plus bas"},
+    .in_months = "Dans %d mois",
     .thousands = NBSP, .percent_space = NBSP,
   },
   [LANG_DE] = {
@@ -147,6 +150,7 @@ static const DetailStrings DETAILS[LANG_COUNT] = {
               "Nächstes Perigäum", "Nächstes Apogäum", "Richtung Perigäum", "Richtung Apogäum",
               "Aufsteigend", "Absteigend",
               "Höchststand", "Tiefststand"},
+    .in_months = "In %d Monaten",
     .thousands = ".", .percent_space = NBSP,
   },
   [LANG_ES] = {
@@ -158,6 +162,7 @@ static const DetailStrings DETAILS[LANG_COUNT] = {
               "Próximo perigeo", "Próximo apogeo", "Hacia el perigeo", "Hacia el apogeo",
               "Ascendente", "Descendente",
               "Más alta", "Más baja"},
+    .in_months = "En %d meses",
     .thousands = ".", .percent_space = NBSP,
   },
   [LANG_IT] = {
@@ -169,6 +174,7 @@ static const DetailStrings DETAILS[LANG_COUNT] = {
               "Prossimo perigeo", "Prossimo apogeo", "Verso il perigeo", "Verso l’apogeo",
               "Ascendente", "Discendente",
               "Più alta", "Più bassa"},
+    .in_months = "Tra %d mesi",
     .thousands = ".", .percent_space = "",
   },
   [LANG_PT] = {
@@ -180,6 +186,7 @@ static const DetailStrings DETAILS[LANG_COUNT] = {
               "Próximo perigeu", "Próximo apogeu", "Rumo ao perigeu", "Rumo ao apogeu",
               "Ascendente", "Descendente",
               "Mais alta", "Mais baixa"},
+    .in_months = "Em %d meses",
     .thousands = ".", .percent_space = "",
   },
   [LANG_ZH_CN] = {
@@ -191,6 +198,7 @@ static const DetailStrings DETAILS[LANG_COUNT] = {
               "下次近地点", "下次远地点", "趋向近地点", "趋向远地点",
               "渐升", "渐降",
               "最高", "最低"},
+    .in_months = "%d 个月后",
     .thousands = ",", .percent_space = "",
   },
   [LANG_ZH_TW] = {
@@ -202,6 +210,7 @@ static const DetailStrings DETAILS[LANG_COUNT] = {
               "下次近地點", "下次遠地點", "趨向近地點", "趨向遠地點",
               "漸升", "漸降",
               "最高", "最低"},
+    .in_months = "%d 個月後",
     .thousands = ",", .percent_space = "",
   },
 };
@@ -431,6 +440,15 @@ void i18n_short_date(Lang lang, const struct tm *t, bool with_year, char *buf, s
       snprintf(buf, len, "%s %d", date, year);
       break;
   }
+}
+
+void i18n_until(Lang lang, int days, char *buf, size_t len) {
+  if (days <= 60) {
+    i18n_relative(lang, days, buf, len);
+    return;
+  }
+  // Mean month of 30.44 days, rounded to the nearest.
+  snprintf(buf, len, DETAILS[lang].in_months, (days * 200 + 3044) / 6088);
 }
 
 void i18n_km(Lang lang, int32_t km, char *buf, size_t len) {

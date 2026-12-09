@@ -643,6 +643,7 @@ static void prv_tick(struct tm *tick_time, TimeUnits units_changed) {
   // An eclipse coming into the cards may need the smaller font for its name.
   if (s_name_cw) prv_pick_name_font(s_name_cw);
 #endif
+  detail_refresh(prv_now());
   s_card = 0;
   for (int i = 0; i < EVENT_COUNT; i++) {
     if (s_events[i].time == shown) {

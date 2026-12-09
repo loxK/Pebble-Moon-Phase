@@ -20,6 +20,9 @@
  */
 void detail_push(time_t now, Lang lang, bool southern);
 
+/** Work the cards out again at `now`, if the deck is on screen. */
+void detail_refresh(time_t now);
+
 /**
  * When an event shows: the greatest phase of its eclipse when the app names
  * it, otherwise the instant of the phase.

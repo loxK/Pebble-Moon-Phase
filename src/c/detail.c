@@ -112,10 +112,10 @@ static void prv_set_when(DetailCard *card, time_t t, bool with_year) {
   i18n_time(s_lang, &tm, card->clock, sizeof(card->clock));
 }
 
-/** "Today", "Tomorrow" or "In N days" until `t`, then its time and short date. */
+/** "Today", "Tomorrow", "In N days" or "In N months" until `t`, then its time and short date. */
 static void prv_add_when(DetailCard *card, time_t now, time_t t, bool with_year) {
   int days = (int)((prv_midnight(t) - prv_midnight(now) + 43200) / 86400);
-  i18n_relative(s_lang, days, prv_line(card), LINE_LEN);
+  i18n_until(s_lang, days, prv_line(card), LINE_LEN);
   prv_set_when(card, t, with_year);
 }
 
@@ -407,6 +407,15 @@ void detail_push(time_t now, Lang lang, bool southern) {
     .unload = prv_window_unload,
   });
   window_stack_push(s_window, true);
+}
+
+void detail_refresh(time_t now) {
+  if (!s_window) return;
+  art_slide_stop(&s_slide);
+  memset(s_c, 0, sizeof(DetailContent));
+  prv_build(s_c, now);
+  if (s_card >= s_c->count) s_card = s_c->count - 1;
+  if (s_layer) layer_mark_dirty(s_layer);
 }
 
 #endif

@@ -123,6 +123,12 @@ const char *i18n_word(Lang lang, I18nWord word);
  */
 void i18n_short_date(Lang lang, const struct tm *t, bool with_year, char *buf, size_t len);
 
+/**
+ * How long until an event `days` away: as i18n_relative() up to 60 days, then
+ * in months, "In 13 months", which reads better than a count of days.
+ */
+void i18n_until(Lang lang, int days, char *buf, size_t len);
+
 /** A distance in km with the language's grouping, "356 979 km". */
 void i18n_km(Lang lang, int32_t km, char *buf, size_t len);
 
